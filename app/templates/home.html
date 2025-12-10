@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+
+<head>
+    <meta charset="utf-8">
+    <title>DocuCodeAI - Generador de Documentación con IA</title>
+    <!-- Enlace a la hoja de estilo de Bootstrap -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <!-- Enlace a las fuentes de Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+    
+    <style>
+        body {
+            background: #f3f5f7;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: #1f2937;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .header i {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            color: #60a5fa;
+        }
+
+        .card-area {
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .main-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            display: inline-block;
+            max-width: 900px;
+            width: 100%;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            text-align: left;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 2px solid #d1d5db;
+            font-family: monospace;
+            min-height: 200px;
+            resize: vertical;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #60a5fa;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 12px 35px;
+            border: none;
+            border-radius: 20px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1e40af;
+        }
+
+        .result-box {
+            background: white;
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        }
+
+        .markdown-content pre {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 6px;
+            border-left: 4px solid #2563eb;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <i class="fas fa-file-code"></i>
+    <h1>DocuCodeAI</h1>
+    <p>Generador automático de documentación de código</p>
+</div>
+
+{% if val %}
+<div class="result-box">
+    <h4><i class="fas fa-book"></i> Documentación generada:</h4>
+    <div class="markdown-content">
+        {{ val|safe }}
+    </div>
+</div>
+{% endif %}
+
+<div class="card-area">
+    <div class="main-card">
+        <h5><i class="fas fa-code"></i> Pega aquí tu código:</h5>
+
+        <form action="/documentar" method="POST">
+            <textarea name="codigo" placeholder="Ejemplo: def sumar(a, b): return a + b">{% if codigo_input %}{{ codigo_input }}{% endif %}</textarea>
+			
+			<div class="form-group d-flex align-items-center" style="gap:10px;">
+				<label for="idioma" class="m-0" style="font-weight:600; white-space:nowrap;">
+					Idioma:
+				</label>
+
+				<select name="idioma" id="idioma" class="form-control" style="max-width:150px;">
+					<option value="es" {% if idioma_input == "es" %}selected{% endif %}>Español</option>
+					<option value="en" {% if idioma_input == "en" %}selected{% endif %}>Inglés</option>
+				</select>
+			</div>
+	
+            <div style="text-align: center; margin-top: 20px;">
+                <button type="submit">
+                    <i class="fas fa-magic"></i> Generar documentación
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+<div id="loading-spinner" 
+     style="display:none; position:fixed; top:0; left:0; width:100%; height:100%;
+            background:rgba(255,255,255,0.85); z-index:9999; text-align:center;
+            padding-top:200px;">
+
+    <div class="spinner-border text-primary" role="status" style="width:4rem; height:4rem;"></div>
+    <p style="margin-top:20px; font-size:18px; color:#333;">
+        Procesando petición…
+    </p>
+	<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const form = document.querySelector("form");
+    const spinner = document.getElementById("loading-spinner");
+
+    if (form) {
+        form.addEventListener("submit", () => {
+            spinner.style.display = "block";
+        });
+    }
+});
+</script>
+</div>
+
+</body>
+</html>

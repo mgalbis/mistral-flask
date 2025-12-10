@@ -1,0 +1,10 @@
+services:
+  web:
+    container_name: docu_mistral
+    image: mgalbis/docu_mistral
+    build:
+      context: .
+    ports:
+      - "5000:5000"
+    env_file:
+      - .env
